@@ -1,0 +1,17 @@
+# Render "Blueprint": Render reads this file and creates the web service for you.
+# Dashboard > New > Blueprint > pick this GitHub repo.
+services:
+  - type: web
+    name: schoolbus-erp
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false   # Render will ask you to paste your Supabase "Session pooler" connection string
+      - key: JWT_SECRET
+        generateValue: true
